@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="main.css">
+  <title>Solar System Clock</title>
+</head>
+<body>
+  <div class="wrapper">
+    <svg width="600" height="600" viewBox="0 0 600 600">
+      <!-- Orbit rings -->
+      <circle class="orbit" cx="300" cy="300" r="100" />
+      <circle class="orbit" cx="300" cy="300" r="175" />
+      <circle class="orbit" cx="300" cy="300" r="250" />
+
+      <!-- Central Sun -->
+      <circle class="sun" cx="300" cy="300" r="24" />
+
+      <!-- Planets (wrapped in groups so they orbit around the 300, 300 center) -->
+      <g class="planet seconds-shape">
+        <circle cx="300" cy="200" r="6" fill="magenta" />
+      </g>
+
+      <g class="planet minutes-shape">
+        <circle cx="300" cy="125" r="10" fill="cyan" />
+      </g>
+
+      <g class="planet hours-shape">
+        <circle cx="300" cy="50" r="14" fill="yellow" />
+      </g>
+    </svg>
+  </div>
+
+  <script src="main.js" type="text/javascript"></script>
+</body>
+</html>

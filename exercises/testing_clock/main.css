@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  background-color: black;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.orbit {
+  fill: none;
+  stroke: #2a2a2a;
+  stroke-width: 1.5;
+}
+
+.sun {
+  fill: #ffaa00;
+}
+
+/* Sets the rotation pivot point to the exact center of the sun (300, 300) */
+.planet {
+  transform-origin: 300px 300px;
+}
