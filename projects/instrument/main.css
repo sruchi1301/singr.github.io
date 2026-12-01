@@ -1,15 +1,10 @@
 body {
-  background-color: #ffb431;
+  background-color: black;
+  color: white;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: background-color 0.15s ease;
-  margin: 0;
-}
-
-body.flash {
-  background-color: #ff51fb;
 }
 
 .sound-button {
@@ -25,6 +20,26 @@ body.flash {
   cursor: pointer;
 }
 
+.clear-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+  font-size: 18px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  background-color: white;
+  color: black;
+}
+
 .key-display {
-  font-size: 150px;
+  font-size: 100px;
+  max-width: 90vw;
+  word-wrap: break-word;
+  text-align: center;
 }
