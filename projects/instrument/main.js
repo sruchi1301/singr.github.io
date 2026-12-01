@@ -73,7 +73,7 @@ async function playSound(event) {
 }
 
 function clearDisplay() {
-  keyDisplay.textContent = "type any letter";
+  keyDisplay.textContent = "type anything. spaces have no sound.";
   keyDisplay.style.fontFamily = "";
   firstKey = true;
   clearButton.blur();
