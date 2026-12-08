@@ -4,105 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>brain dump time!!</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background-color: #181a1f;
-      color: whitesmoke;
-      font-family: sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 3rem 1.5rem;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    h1 {
-      font-size: 1.3rem;
-      font-weight: normal;
-      letter-spacing: 0.5px;
-    }
-
-    #save-status {
-      font-size: 0.85rem;
-      color: whitesmoke;
-    }
-
-    textarea {
-      width: 100%;
-      flex: 1;
-      min-height: 60vh;
-      padding: 1.25rem;
-      background: #232730;
-      border: 1px solid #111184;
-  
-      color: ghostwhite;
-      font-family: sans-serif;
-      font-size: 1rem;
-      line-height: 1.6;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea:focus {
-      border-color: #111184;
-    }
-
-    .footer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    #counts {
-      font-size: 0.85rem;
-      color: whitesmoke;
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.6rem;
-    }
-
-    button {
-      padding: 0.55rem 1rem;
-      background: #232730;
-      color: whitesmoke;
-      border: 1px solid #111184;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #2e3440;
-    }
-
-    button.danger:hover {
-      border-color: #ef4444;
-      color: #fca5a5;
-    }
-  </style>
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
   <div class="app">
@@ -119,41 +21,7 @@
       </div>
     </div>
   </div>
-
-  <script>
-    var pad = document.getElementById("pad");
-    var counts = document.getElementById("counts");
-    var saveStatus = document.getElementById("save-status");
-    var clearBtn = document.getElementById("clear-btn");
-
-    var storageKey = "brain_dump_notes";
-
-    function saveNotes() {
-      localStorage.setItem(storageKey, pad.value);
-      saveStatus.textContent = "Saved";
-      updateCounts();
-    }
-
-    var savedText = localStorage.getItem(storageKey);
-    if (savedText !== null) {
-      pad.value = savedText;
-    }
-
-
-    pad.addEventListener("input", function () {
-      saveStatus.textContent = "Saving...";
-      saveNotes();
-    });
-
-
-    clearBtn.addEventListener("click", function () {
-      if (pad.value === "") return;
-      pad.value = "";
-      localStorage.removeItem(storageKey);
-      saveStatus.textContent = "Cleared";
-      updateCounts();
-      pad.focus();
-    });
-  </script>
+<script src="main.js"></script>
+    
 </body>
 </html>
