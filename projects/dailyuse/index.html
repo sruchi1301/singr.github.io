@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decision Spinner</title>
+  <title>brain dump time!!</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,210 +14,146 @@
     body {
       min-height: 100vh;
       background-color: #181a1f;
-      color: #e4e8f0;
+      color: whitesmoke;
       font-family: sans-serif;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 2rem;
+      padding: 3rem 1.5rem;
     }
 
     .app {
       width: 100%;
-      max-width: 420px;
+      max-width: 640px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
     h1 {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: normal;
       letter-spacing: 0.5px;
     }
 
-    .wheel-wrapper {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    #save-status {
+      font-size: 0.85rem;
+      color: whitesmoke;
     }
 
-    .pointer {
-      position: absolute;
-      top: -12px;
-      width: 0;
-      height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 22px solid #ffffff;
-      z-index: 2;
-    }
-
-    #wheel {
+    textarea {
       width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      transition: transform 3.5s cubic-bezier(0.15, 0.85, 0.2, 1);
-    }
-
-    #result {
-      min-height: 1.5rem;
-      font-size: 1.1rem;
-      color: #93c5fd;
-      text-align: center;
-    }
-
-    .controls {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    input {
-      width: 100%;
-      padding: 0.75rem 1rem;
+      flex: 1;
+      min-height: 60vh;
+      padding: 1.25rem;
       background: #232730;
-      border: 1px solid #353b48;
-      border-radius: 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
+      border: 1px solid #111184;
+  
+      color: ghostwhite;
+      font-family: sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #111184;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    #counts {
+      font-size: 0.85rem;
+      color: whitesmoke;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
     }
 
     button {
-      padding: 0.8rem;
-      background: #3b82f6;
-      color: #ffffff;
-      border: none;
+      padding: 0.55rem 1rem;
+      background: #232730;
+      color: whitesmoke;
+      border: 1px solid #111184;
       border-radius: 6px;
-      font-size: 1rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
     button:hover {
-      background: #2563eb;
+      background: #2e3440;
+    }
+
+    button.danger:hover {
+      border-color: #ef4444;
+      color: #fca5a5;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <h1>Decision Spinner</h1>
+    <header>
+      <h1>Brain Dump</h1>
+      <span id="save-status">Saved locally</span>
+    </header>
 
-    <div class="wheel-wrapper">
-      <div class="pointer"></div>
-      <svg id="wheel" viewBox="0 0 200 200"></svg>
-    </div>
+    <textarea id="pad" placeholder="Start typing anything on your mind..."></textarea>
 
-    <div id="result">Enter options below and spin</div>
-
-    <div class="controls">
-      <input id="options-input" type="text" value="Ramen, Tacos, Pizza, Sushi, Salad" />
-      <button id="spin-btn" type="button">Spin the Wheel</button>
+    <div class="footer-bar">
+      <div class="actions">
+        <button id="clear-btn" class="danger" type="button">Clear</button>
+      </div>
     </div>
   </div>
-</style>
+
   <script>
-    var wheel = document.getElementById("wheel");
-    var input = document.getElementById("options-input");
-    var spinBtn = document.getElementById("spin-btn");
-    var resultText = document.getElementById("result");
+    var pad = document.getElementById("pad");
+    var counts = document.getElementById("counts");
+    var saveStatus = document.getElementById("save-status");
+    var clearBtn = document.getElementById("clear-btn");
 
-    var colors = ["#3b82f6", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4"];
-    var currentRotation = 0;
-    var isSpinning = false;
+    var storageKey = "brain_dump_notes";
 
-    function getOptions() {
-      var raw = input.value.split(",");
-      var clean = [];
-      for (var i = 0; i < raw.length; i++) {
-        var item = raw[i].trim();
-        if (item !== "") {
-          clean.push(item);
-        }
-      }
-      return clean;
+    function saveNotes() {
+      localStorage.setItem(storageKey, pad.value);
+      saveStatus.textContent = "Saved";
+      updateCounts();
     }
 
-    function buildWheel() {
-      var options = getOptions();
-      wheel.innerHTML = "";
-
-      if (options.length === 0) return;
-
-      var count = options.length;
-      var sliceAngle = 360 / count;
-      var radius = 100;
-
-      for (var i = 0; i < count; i++) {
-        var startAngle = (i * sliceAngle - 90) * (Math.PI / 180);
-        var endAngle = ((i + 1) * sliceAngle - 90) * (Math.PI / 180);
-
-        var x1 = 100 + radius * Math.cos(startAngle);
-        var y1 = 100 + radius * Math.sin(startAngle);
-        var x2 = 100 + radius * Math.cos(endAngle);
-        var y2 = 100 + radius * Math.sin(endAngle);
-
-        var largeArc = sliceAngle > 180 ? 1 : 0;
-
-        // Draw slice
-        var pathData =
-          "M 100 100 L " + x1 + " " + y1 +
-          " A 100 100 0 " + largeArc + " 1 " + x2 + " " + y2 + " Z";
-
-        var slice = document.createElementNS("http://w3.org", "path");
-        slice.setAttribute("d", pathData);
-        slice.setAttribute("fill", colors[i % colors.length]);
-        wheel.appendChild(slice);
-
-        // Add label
-        var textAngle = i * sliceAngle + sliceAngle / 2 - 90;
-        var text = document.createElementNS("http://w3.org", "text");
-        text.setAttribute("x", "100");
-        text.setAttribute("y", "100");
-        text.setAttribute("fill", "#ffffff");
-        text.setAttribute("font-size", "9");
-        text.setAttribute("text-anchor", "middle");
-        text.setAttribute("dominant-baseline", "middle");
-        text.setAttribute(
-          "transform",
-          "rotate(" + textAngle + " 100 100) translate(58 0)"
-        );
-        text.textContent = options[i];
-        wheel.appendChild(text);
-      }
+    var savedText = localStorage.getItem(storageKey);
+    if (savedText !== null) {
+      pad.value = savedText;
     }
 
-    function spinWheel() {
-      var options = getOptions();
-      if (isSpinning || options.length < 2) return;
 
-      isSpinning = true;
-      resultText.textContent = "Spinning...";
+    pad.addEventListener("input", function () {
+      saveStatus.textContent = "Saving...";
+      saveNotes();
+    });
 
-      var extraSpins = 360 * 5;
-      var randomDegrees = Math.floor(Math.random() * 360);
-      currentRotation = currentRotation + extraSpins + randomDegrees;
 
-      wheel.style.transform = "rotate(" + currentRotation + "deg)";
-
-      setTimeout(function () {
-        var sliceAngle = 360 / options.length;
-        var normalized = (360 - (currentRotation % 360)) % 360;
-        var winningIndex = Math.floor(normalized / sliceAngle);
-
-        resultText.textContent = "Result: " + options[winningIndex];
-        isSpinning = false;
-      }, 3500);
-    }
-
-    input.addEventListener("input", buildWheel);
-    spinBtn.addEventListener("click", spinWheel);
-
-    buildWheel();
+    clearBtn.addEventListener("click", function () {
+      if (pad.value === "") return;
+      pad.value = "";
+      localStorage.removeItem(storageKey);
+      saveStatus.textContent = "Cleared";
+      updateCounts();
+      pad.focus();
+    });
   </script>
 </body>
 </html>
